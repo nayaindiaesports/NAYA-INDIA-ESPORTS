@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAYA INDIA ESPORTS – Team Portal</title>
+<style>
+:root{--bg:#060b14;--card:#0c1626;--line:#16304f;--cy:#00f0ff;--bl:#0077fe;--gold:#ffd700;--tx:#e6f1ff;--mu:#7f96b3;--red:#ff4d6d;--ok:#2ee59d}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:linear-gradient(90deg,var(--bl),var(--cy));color:#001018;border:0;padding:9px 16px;border-radius:8px;font-weight:700;cursor:pointer}
+.btn.s{background:transparent;color:var(--cy);border:1px solid var(--cy)}.btn.d{background:var(--red);color:#fff}.btn.sm{padding:4px 10px;font-size:13px}
+input,select,textarea{width:100%;background:#08121f;border:1px solid var(--line);border-radius:8px;padding:9px;margin:4px 0 10px}
+input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var(--cy)}
+label{font-size:13px;color:var(--mu)}
+#login{min-height:100vh;display:grid;place-items:center;padding:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;width:100%;max-width:380px;box-shadow:0 0 40px #0077fe33}
+h1{font-size:22px;color:var(--cy);letter-spacing:.5px}h2{font-size:20px;margin-bottom:14px}
+#app{display:none;min-height:100vh}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#08111f;border-right:1px solid var(--line);padding:18px 12px;overflow:auto;transition:.25s;z-index:5}
+nav h1{margin:0 6px 18px;font-size:16px}nav a{display:block;padding:10px 12px;border-radius:8px;color:var(--mu);cursor:pointer;margin-bottom:3px}
+nav a.on,nav a:hover{background:#0b2240;color:var(--cy)}
+main{margin-left:230px;padding:20px}
+#top{display:none;position:sticky;top:0;background:#08111f;padding:10px 14px;border-bottom:1px solid var(--line);z-index:4}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card b{display:block;font-size:26px;color:var(--cy)}.card.g b{color:var(--gold)}.card span{color:var(--mu);font-size:13px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--mu);font-weight:600}
+.tag{padding:2px 9px;border-radius:99px;font-size:12px;background:#0b2240;color:var(--cy)}
+.tag.Urgent,.tag.Overdue,.tag.Rejected{background:#3a1020;color:var(--red)}.tag.Completed,.tag.paid,.tag.approved{background:#0b3326;color:var(--ok)}.tag.High{background:#3a2e08;color:var(--gold)}
+.bar{height:8px;background:#0b2240;border-radius:5px;margin:4px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--bl),var(--cy));border-radius:5px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#mod{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:14px;z-index:9;overflow:auto}
+#toast{position:fixed;bottom:16px;right:16px;background:var(--card);border:1px solid var(--cy);padding:10px 16px;border-radius:8px;display:none;z-index:10}
+.err{color:var(--red);font-size:13px;min-height:18px}
+@media(max-width:800px){nav{transform:translateX(-100%)}nav.open{transform:none}main{margin:0;padding:14px}#top{display:block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="login"><form class="box" id="lf"><h1>NAYA INDIA ESPORTS</h1><p style="color:var(--mu);margin-bottom:16px">Team Management Portal</p>
+<label>Email</label><input id="em" type="email" required autocomplete="username"><label>Password</label><input id="pw" type="password" required autocomplete="current-password">
+<div class="err" id="le"></div><button class="btn" style="width:100%">Sign in</button></form></div>
+<div id="app"><div id="top"><button class="btn s sm" onclick="document.querySelector('nav').classList.toggle('open')">Menu</button></div>
+<nav><h1>NAYA INDIA<br>TEAM PORTAL</h1><div id="menu"></div><a onclick="auth.signOut()">Sign out</a></nav><main id="main">Loading…</main></div>
+<div id="mod"><div class="box" id="mb" style="max-width:460px"></div></div><div id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const cfg={apiKey:"AIzaSyCUOHKfHy35G4M3pUxWHerEWxPQ-zYvyg8",authDomain:"naya-india-esportsa.firebaseapp.com",projectId:"naya-india-esportsa",storageBucket:"naya-india-esportsa.firebasestorage.app",messagingSenderId:"541751208129",appId:"1:541751208129:web:973af506812cfe23d14c40"};
+firebase.initializeApp(cfg);const auth=firebase.auth(),db=firebase.firestore();
+// ⚠ Isi UID ko firestore.rules ke FOUNDER_UID se match karein
+const FOUNDER_UID="PASTE_FOUNDER_UID_HERE";
+const DEPTS=["Founder & CEO","Business Partners","Tournament Management","Tournament Coordinators","Marketing & Promotion Team","Player Support Team","Technical & Website Management","Moderators","Finance & Payment Management","Content Creation & Video Editing Team","Social Media Management Team","Graphic Design Team","Partnership & Sponsorship Management","Influencer & Creator Collaboration Team","Live Streaming & Broadcasting Team","Player Recruitment Team","Anti-Cheat & Fair Play Team","Results & Leaderboard Management","Community Management Team","Business Development Team"];
+const ROLES={founder:"Founder & CEO",admin:"Admin",head:"Department Head",leader:"Team Leader",member:"Team Member"};
+const S={members:[],departments:[],tasks:[],referrals:[],payments:[],announcements:[],activityLogs:[],settings:{commissionPct:10}};
+let me=null,page="dash",unsubs=[];
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isMgr=()=>me&&["founder","admin"].includes(me.role),isHead=()=>isMgr()||me.role==="head",isFin=()=>isMgr()||me.canFinance===true;
+const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",3000)};
+const log=a=>db.collection("activityLogs").add({actor:me.uid,actorName:me.name,action:a,at:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});
+const nm=u=>(S.members.find(m=>m.uid===u)||{}).name||"—";
+const fail=e=>toast("Error: "+(e.code==="permission-denied"?"Aapko is action ki permission nahi hai":e.message));
+function modal(title,fields,save){
+ $("mb").innerHTML=`<h2>${esc(title)}</h2><form id="mf">${fields.map(f=>`<label>${f.l}</label>`+(f.o?`<select name="${f.n}">${f.o.map(o=>`<option value="${esc(o.v??o)}">${esc(o.t??o)}</option>`).join("")}</select>`:f.t==="area"?`<textarea name="${f.n}" rows="3"></textarea>`:`<input name="${f.n}" type="${f.t||"text"}" ${f.r===false?"":"required"} ${f.v!=null?`value="${esc(f.v)}"`:""}>`)).join("")}<div class="err" id="me"></div><div class="row"><button type="button" class="btn s" onclick="closeM()">Cancel</button><button class="btn">Save</button></div></form>`;
+ $("mod").style.display="grid";
+ $("mf").onsubmit=async e=>{e.preventDefault();try{await save(Object.fromEntries(new FormData(e.target)));closeM();toast("Saved")}catch(x){$("me").textContent=x.code==="permission-denied"?"Permission denied":x.message}}}
+const closeM=()=>$("mod").style.display="none";
+// ---------- auth ----------
+$("lf").onsubmit=async e=>{e.preventDefault();$("le").textContent="";try{await auth.signInWithEmailAndPassword($("em").value,$("pw").value)}catch(x){$("le").textContent="Email ya password galat hai"}};
+auth.onAuthStateChanged(async u=>{
+ unsubs.forEach(f=>f());unsubs=[];
+ if(!u){me=null;$("app").style.display="none";$("login").style.display="grid";return}
+ try{let d=await db.collection("teamMembers").doc(u.uid).get();
+  if(!d.exists&&u.uid===FOUNDER_UID){await db.collection("teamMembers").doc(u.uid).set({uid:u.uid,name:"Founder & CEO",email:u.email,role:"founder",status:"active",departments:["Founder & CEO"],memberId:"NIE-FOUNDER",joined:new Date().toISOString().slice(0,10),canFinance:true});d=await db.collection("teamMembers").doc(u.uid).get()}
+  if(!d.exists||d.data().status!=="active"){await auth.signOut();$("le").textContent="Aapka account active nahi hai. Admin se contact karein.";return}
+  me=d.data();$("login").style.display="none";$("app").style.display="block";start()
+ }catch(e){$("le").textContent="Login error: "+e.message}});
+function listen(c,q){const ref=q?q(db.collection(c)):db.collection(c);unsubs.push(ref.onSnapshot(s=>{S[c]=s.docs.map(d=>({id:d.id,...d.data()}));render()},e=>{console.warn(c,e.code)}))}
+function start(){
+ listen("members"==="x"?"":"teamMembers");S.members=[];
+ unsubs.pop();unsubs.push(db.collection("teamMembers").onSnapshot(s=>{S.members=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
+ listen("departments");listen("announcements");
+ listen("tasks",c=>isHead()?c:c.where("assignedTo","==",me.uid));
+ listen("referrals",c=>isMgr()?c:c.where("referrerId","==",me.uid));
+ listen("payments",c=>isFin()?c:c.where("memberUid","==",me.uid));
+ if(isMgr())listen("activityLogs",c=>c.orderBy("at","desc").limit(30));
+ unsubs.push(db.doc("teamSettings/main").onSnapshot(d=>{if(d.exists)S.settings=d.data();render()}));
+ render()}
+// ---------- render ----------
+const PAGES=()=>[["dash","Dashboard"],["tasks","Tasks"],["referrals","Marketing & Commission"],["payments","Payments"],["ann","Announcements"],...(isHead()?[["members","Members"]]:[]),...(isMgr()?[["depts","Departments"],["settings","Settings"],["logs","Activity Log"]]:[])];
+function render(){if(!me)return;
+ $("menu").innerHTML=PAGES().map(p=>`<a class="${page===p[0]?"on":""}" onclick="go('${p[0]}')">${p[1]}</a>`).join("");
+ const fn={dash,tasks,referrals,payments,ann,members,depts,settings,logs}[page];$("main").innerHTML=fn()}
+const go=p=>{page=p;document.querySelector("nav").classList.remove("open");render()};
+const tbl=(h,rows)=>`<div class="tw card"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.join("")||`<tr><td colspan="${h.length}" style="color:var(--mu)">Abhi koi data nahi hai.</td></tr>`}</table></div>`;
+const stat=(v,l,g)=>`<div class="card ${g?"g":""}"><b>${v}</b><span>${l}</span></div>`;
+const tstat=t=>t.status!=="Completed"&&t.deadline&&new Date(t.deadline)<new Date(new Date().toDateString())?"Overdue":t.status;
+const comm=r=>r.status==="verified"?Math.round(r.entryFee*S.settings.commissionPct)/100:0;
+function dash(){const T=S.tasks,act=S.members.filter(m=>m.status==="active").length,done=T.filter(t=>t.status==="Completed").length;
+ const ref=S.referrals,tc=ref.reduce((a,r)=>a+comm(r),0),pp=S.payments.filter(p=>p.status==="pending").reduce((a,p)=>a+ +p.amount,0);
+ const perf=S.departments.map(d=>{const t=T.filter(x=>x.department===d.name),c=t.filter(x=>x.status==="Completed").length;return `<div>${esc(d.name)} <small style="color:var(--mu)">${c}/${t.length}</small><div class="bar"><i style="width:${t.length?c/t.length*100:0}%"></i></div></div>`}).join("");
+ return `<h2>Welcome, ${esc(me.name)} <span class="tag">${ROLES[me.role]}</span></h2><div class="grid">${stat(S.members.length,"Team Members")}${stat(act,"Active")}${stat(S.members.length-act,"Inactive")}${stat(S.departments.length,"Departments")}${stat(S.members.filter(m=>m.role==="head").length,"Department Heads")}${stat(T.filter(t=>t.status==="Pending").length,"Pending Tasks")}${stat(done,"Completed Tasks")}${stat(ref.length,"Marketing Referrals")}${stat("₹"+tc,"Total Commission","g")}${stat("₹"+pp,"Pending Payments","g")}</div>
+ ${isMgr()?`<div class="card"><h2>Recent Activity</h2>${S.activityLogs.slice(0,6).map(l=>`<div>${esc(l.actorName)} — ${esc(l.action)}</div>`).join("")||"Abhi koi activity nahi."}</div><br>`:""}<div class="card"><h2>Department-wise Performance</h2>${perf||"Departments add karein."}</div>`}
+// tasks
+function tasks(){return `<div class="row"><h2>Tasks</h2>${isHead()||me.role==="leader"?`<button class="btn" onclick="addTask()">New task</button>`:""}</div>`+tbl(["Task","Assigned to","Dept","Priority","Deadline","Status",""],S.tasks.map(t=>{const s=tstat(t);return `<tr><td>${esc(t.title)}<br><small style="color:var(--mu)">${esc(t.description)}</small></td><td>${esc(nm(t.assignedTo))}</td><td>${esc(t.department)}</td><td><span class="tag ${t.priority}">${t.priority}</span></td><td>${esc(t.deadline)}</td><td><span class="tag ${s}">${s}</span></td><td><button class="btn s sm" onclick="upTask('${t.id}')">Update</button></td></tr>`}))}
+const mOpts=()=>S.members.filter(m=>m.status==="active").map(m=>({v:m.uid,t:m.name}));
+const dOpts=()=>S.departments.filter(d=>d.active!==false).map(d=>d.name);
+function addTask(){modal("New task",[{n:"title",l:"Title"},{n:"description",l:"Description",t:"area",r:false},{n:"assignedTo",l:"Assign to member",o:mOpts()},{n:"department",l:"Department",o:dOpts()},{n:"priority",l:"Priority",o:["Low","Medium","High","Urgent"]},{n:"startDate",l:"Start date",t:"date"},{n:"deadline",l:"Deadline",t:"date"}],async f=>{await db.collection("tasks").add({...f,status:"Pending",createdBy:me.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});log("Task assigned: "+f.title)})}
+function upTask(id){const t=S.tasks.find(x=>x.id===id);modal("Update task",[{n:"status",l:"Status",o:["Pending","In Progress","Under Review","Completed","Rejected"],v:t.status},{n:"proof",l:"Completion proof (link/URL)",r:false}],async f=>{await db.collection("tasks").doc(id).update({status:f.status,proof:f.proof||""});log("Task "+t.title+" → "+f.status)})}
+// referrals
+function referrals(){const link=`${location.origin}/index.html?ref=${me.memberId}`;const rs=S.referrals,ok=rs.filter(r=>r.status==="verified"),fee=ok.reduce((a,r)=>a+ +r.entryFee,0),tc=ok.reduce((a,r)=>a+comm(r),0),paid=ok.filter(r=>r.commissionPaid).reduce((a,r)=>a+comm(r),0);
+ return `<h2>Marketing & Commission</h2><div class="card" style="margin-bottom:14px">Referral code: <b style="font-size:20px">${esc(me.memberId)}</b><small style="word-break:break-all;color:var(--mu)">${esc(link)}</small><br><button class="btn s sm" onclick="navigator.clipboard.writeText('${esc(link)}');toast('Link copied')">Copy link</button></div>
+ <div class="grid">${stat(rs.length,"Total Referred")}${stat(ok.length,"Successful")}${stat(rs.filter(r=>r.status==="pending").length,"Pending")}${stat(rs.filter(r=>r.status==="cancelled").length,"Cancelled")}${stat("₹"+fee,"Entry Fee Collected")}${stat("₹"+tc,S.settings.commissionPct+"% Commission","g")}${stat("₹"+paid,"Paid","g")}${stat("₹"+(tc-paid),"Pending","g")}</div>`+tbl(["Player","Referrer","Entry fee","Status","Commission"],rs.map(r=>`<tr><td>${esc(r.playerName)}</td><td>${esc(nm(r.referrerId))}</td><td>₹${r.entryFee}</td><td><span class="tag">${r.status}</span></td><td>₹${comm(r)}</td></tr>`))}
+// payments
+function payments(){return `<div class="row"><h2>Payments</h2>${isFin()?`<button class="btn" onclick="addPay()">Add payment</button>`:""}</div>`+tbl(["Member","Type","Amount","Ref ID","Status",""],S.payments.map(p=>`<tr><td>${esc(nm(p.memberUid))}</td><td>${esc(p.type)}</td><td>₹${p.amount}</td><td>${esc(p.txnRef)}</td><td><span class="tag ${p.status}">${p.status}</span></td><td>${isFin()&&p.status==="pending"?`<button class="btn sm" onclick="payOk('${p.id}')">Approve & pay</button>`:""}</td></tr>`))}
+function addPay(){modal("Add payment",[{n:"memberUid",l:"Member",o:mOpts()},{n:"type",l:"Type",o:["Salary","Commission","Bonus"]},{n:"amount",l:"Amount (₹)",t:"number"},{n:"txnRef",l:"Transaction reference ID",r:false}],async f=>{await db.collection("payments").add({...f,amount:+f.amount,status:"pending",createdBy:me.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});log("Payment created ₹"+f.amount)})}
+async function payOk(id){try{await db.collection("payments").doc(id).update({status:"paid",approvedBy:me.uid});log("Payment approved "+id);toast("Paid")}catch(e){fail(e)}}
+// announcements
+function ann(){return `<div class="row"><h2>Announcements</h2>${isHead()?`<button class="btn" onclick="addAnn()">Post</button>`:""}</div>`+S.announcements.sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0)).filter(a=>a.department==="All"||isMgr()||(me.departments||[]).includes(a.department)).map(a=>`<div class="card" style="margin-bottom:10px"><b style="font-size:16px;color:var(--tx)">${esc(a.title)}</b><span>${esc(a.department)} · ${esc(a.byName)}</span><p>${esc(a.body)}</p></div>`).join("")}
+function addAnn(){modal("New announcement",[{n:"title",l:"Title"},{n:"body",l:"Message",t:"area"},{n:"department",l:"Audience",o:["All",...dOpts()]}],async f=>{await db.collection("announcements").add({...f,by:me.uid,byName:me.name,at:firebase.firestore.FieldValue.serverTimestamp()});log("Announcement: "+f.title)})}
+// members
+function members(){return `<div class="row"><h2>Members</h2>${isMgr()?`<button class="btn" onclick="addMember()">Add member</button>`:""}</div>`+tbl(["ID","Name","Email","Dept","Role","Status",""],S.members.map(m=>`<tr><td>${esc(m.memberId)}</td><td>${esc(m.name)}</td><td>${esc(m.email)}</td><td>${esc((m.departments||[]).join(", "))}</td><td>${ROLES[m.role]}</td><td><span class="tag ${m.status==="active"?"paid":"Rejected"}">${m.status}</span></td><td>${isMgr()&&m.role!=="founder"?`<button class="btn s sm" onclick="togM('${m.id}')">${m.status==="active"?"Deactivate":"Activate"}</button>`:""}</td></tr>`))}
+function addMember(){modal("Add member",[{n:"name",l:"Full name"},{n:"email",l:"Email",t:"email"},{n:"password",l:"Temporary password (min 8)",t:"password"},{n:"mobile",l:"Mobile",t:"tel"},{n:"department",l:"Department",o:dOpts()},{n:"designation",l:"Designation",r:false},{n:"role",l:"Role",o:Object.entries(ROLES).filter(([k])=>k!=="founder"&&(me.role==="founder"||k!=="admin")).map(([v,t])=>({v,t}))}],async f=>{
+ const sec=firebase.apps.find(a=>a.name==="sec")||firebase.initializeApp(cfg,"sec");const c=await sec.auth().createUserWithEmailAndPassword(f.email,f.password);await sec.auth().signOut();
+ await db.collection("teamMembers").doc(c.user.uid).set({uid:c.user.uid,name:f.name,email:f.email,mobile:f.mobile,designation:f.designation||"",role:f.role,departments:[f.department],status:"active",memberId:"NIE-"+Date.now().toString().slice(-6),joined:new Date().toISOString().slice(0,10),canFinance:f.department==="Finance & Payment Management"});log("Member added: "+f.name)})}
+async function togM(id){const m=S.members.find(x=>x.id===id),s=m.status==="active"?"inactive":"active";try{await db.collection("teamMembers").doc(id).update({status:s});log(`Member ${m.name} → ${s}`)}catch(e){fail(e)}}
+// departments
+function depts(){return `<div class="row"><h2>Departments</h2><div><button class="btn" onclick="addDept()">Add</button> ${S.departments.length?"":`<button class="btn s" onclick="seed()">Load 20 default departments</button>`}</div></div>`+tbl(["Department","Members","Status",""],S.departments.map(d=>`<tr><td>${esc(d.name)}</td><td>${S.members.filter(m=>(m.departments||[]).includes(d.name)).length}</td><td><span class="tag ${d.active!==false?"paid":"Rejected"}">${d.active!==false?"active":"inactive"}</span></td><td><button class="btn s sm" onclick="togD('${d.id}',${d.active!==false})">${d.active!==false?"Deactivate":"Activate"}</button> <button class="btn d sm" onclick="delD('${d.id}')">Delete</button></td></tr>`))}
+const addDept=()=>modal("Add department",[{n:"name",l:"Name"}],async f=>{await db.collection("departments").add({name:f.name,active:true});log("Department added: "+f.name)});
+async function seed(){const b=db.batch();DEPTS.forEach(n=>b.set(db.collection("departments").doc(),{name:n,active:true}));try{await b.commit();log("Default departments loaded")}catch(e){fail(e)}}
+const togD=(id,a)=>db.collection("departments").doc(id).update({active:!a}).then(()=>log("Department status changed")).catch(fail);
+const delD=id=>confirm("Delete this department?")&&db.collection("departments").doc(id).delete().then(()=>log("Department deleted")).catch(fail);
+// settings & logs
+function settings(){return `<h2>Settings</h2><div class="card" style="max-width:380px"><label>Marketing commission (%)</label><input id="cp" type="number" min="0" max="100" value="${S.settings.commissionPct}"><button class="btn" onclick="saveCp()">Save</button></div>`}
+const saveCp=()=>{const v=+$("cp").value;if(!(v>=0&&v<=100))return toast("0–100 ke beech daalein");db.doc("teamSettings/main").set({commissionPct:v},{merge:true}).then(()=>{log("Commission % → "+v);toast("Saved")}).catch(fail)};
+const logs=()=>`<h2>Activity Log</h2>`+tbl(["Who","Action","When"],S.activityLogs.map(l=>`<tr><td>${esc(l.actorName)}</td><td>${esc(l.action)}</td><td>${l.at?l.at.toDate().toLocaleString():""}</td></tr>`));
+</script></body></html>
