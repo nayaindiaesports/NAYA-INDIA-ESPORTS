@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#060b14">
+<title>Team Portal | NAYA INDIA ESPORTS</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060b14;--panel:#0c1526;--line:#1a2c4d;--blue:#0077fe;--neon:#00f0ff;--gold:#ffc83d;--text:#eaf3ff;--mut:#8497ba;--ok:#22e58f;--bad:#ff4d6d;--warn:#ffb020}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(1100px 560px at 85% -8%,rgba(0,119,254,.24),transparent 60%),radial-gradient(800px 480px at -10% 8%,rgba(0,240,255,.12),transparent 55%),var(--bg);background-attachment:fixed;color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:38px 38px;-webkit-mask-image:radial-gradient(circle at 50% 0,#000 0,transparent 75%);mask-image:radial-gradient(circle at 50% 0,#000 0,transparent 75%)}
+a{color:var(--neon);text-decoration:none}
+h1,h2,h3,.logo{font-family:Rajdhani,Inter,sans-serif;letter-spacing:.5px}
+h1{font-size:30px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;background:linear-gradient(90deg,#fff,var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:21px;margin:22px 0 10px;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:5px;height:20px;border-radius:3px;background:linear-gradient(var(--neon),var(--blue));box-shadow:0 0 12px var(--neon)}
+h3{font-size:18px;margin-bottom:6px}
+.top{position:sticky;top:0;z-index:20;background:rgba(6,11,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 14px}
+.logo{font-size:20px;font-weight:700;letter-spacing:1.5px}.logo b{color:var(--neon);text-shadow:0 0 16px var(--neon)}
+#burger{background:none;border:1px solid var(--line);color:var(--text);font-size:20px;border-radius:8px;padding:2px 10px;display:none}
+#who{margin-left:auto;color:var(--mut);font-size:13px;text-align:right}
+.bell{position:relative;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:#0f1c33}
+.bell i{position:absolute;top:-4px;right:-4px;background:var(--bad);color:#fff;font:700 11px Inter;border-radius:10px;padding:0 5px;font-style:normal}
+.wrap{display:flex}
+#side{width:230px;flex:none;border-right:1px solid var(--line);padding:12px;min-height:calc(100vh - 57px);background:rgba(9,16,32,.6)}
+#side a{display:block;color:var(--text);padding:9px 10px;border-radius:9px;margin-bottom:2px;transition:.2s}
+#side a:hover{background:#0f1c33;color:var(--neon)}
+#side a.on{background:linear-gradient(135deg,rgba(0,119,254,.34),rgba(0,240,255,.18));box-shadow:inset 0 0 0 1px rgba(0,240,255,.35);color:var(--neon)}
+main{flex:1;min-width:0;padding:18px 14px 50px;max-width:1150px}
+.card{background:linear-gradient(160deg,rgba(20,34,64,.88),rgba(9,16,32,.92));border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 8px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:14px}
+.stat{background:linear-gradient(160deg,#0e1b36,#08101f);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font:700 26px Rajdhani;color:var(--neon);text-shadow:0 0 14px rgba(0,240,255,.4)}
+.muted{color:var(--mut);font-size:13px}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--neon));color:#001018;border:0;border-radius:9px;padding:7px 13px;font:700 12.5px Inter;letter-spacing:.3px;cursor:pointer;margin:3px 3px 0 0;box-shadow:0 4px 16px rgba(0,240,255,.2);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;border:1px solid var(--neon);color:var(--neon);box-shadow:none}
+.btn.red{background:linear-gradient(90deg,#ff4d6d,#ff3d81);color:#fff}.btn.green{background:linear-gradient(90deg,#1fd18a,#22e58f);color:#00210f}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;background:#07101f;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px;font:inherit;margin:4px 0 10px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,240,255,.18)}
+input[type=checkbox]{width:auto;margin:0}
+label{font-size:13px;color:var(--mut)}
+.cols{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:20px;border:1px solid var(--mut);text-transform:capitalize;white-space:nowrap}
+.badge.approved{border-color:var(--ok);color:var(--ok)}.badge.pending{border-color:var(--warn);color:var(--warn)}.badge.rejected{border-color:var(--bad);color:var(--bad)}.badge.prog{border-color:var(--neon);color:var(--neon)}.badge.gold{border-color:var(--gold);color:var(--gold)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13.5px;vertical-align:middle}
+th{color:var(--mut);font-weight:500;text-transform:uppercase;font-size:11px;letter-spacing:.8px}tr:hover td{background:rgba(0,240,255,.04)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+.tabs button{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:7px 14px;border-radius:20px;cursor:pointer;font:500 13px Inter}
+.tabs .on{background:linear-gradient(90deg,var(--blue),var(--neon));color:#001018;border-color:transparent;font-weight:700}
+.av{width:40px;height:40px;border-radius:50%;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex:none}
+.av.l{width:96px;height:96px;font-size:38px;border:3px solid var(--neon);box-shadow:0 0 22px rgba(0,240,255,.35)}
+.ph0{background:linear-gradient(135deg,var(--blue),var(--neon));color:#001018;font:700 17px Rajdhani}.av.l.ph0{font-size:40px}
+.mrow{display:flex;gap:10px;align-items:center}
+.bar{height:8px;background:#0d1a30;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--neon));box-shadow:0 0 10px var(--neon);border-radius:8px}
+.row{display:flex;justify-content:space-between;gap:8px;margin:6px 0;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:12px}
+.hot{border-color:rgba(255,200,61,.55)!important;background:linear-gradient(120deg,rgba(255,200,61,.14),rgba(11,19,36,.92))!important}
+.od{color:var(--bad);font-weight:600}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f2a4d;border:1px solid var(--neon);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:90%}
+#toast.show{opacity:1}#toast.err{border-color:var(--bad);background:#3a0f1a}
+.warn{background:#3a2a05;border-bottom:1px solid var(--warn);color:var(--warn);padding:8px 14px;text-align:center}
+.loader{font-size:0;text-align:center;padding:40px}.loader::before{content:"";display:block;width:40px;height:40px;margin:0 auto 10px;border:3px solid var(--line);border-top-color:var(--neon);border-radius:50%;animation:spin .8s linear infinite}.loader::after{content:"Loading…";font-size:13px;color:var(--mut)}
+#gate{max-width:440px;margin:40px auto;padding:0 14px}
+.brand{text-align:center;margin:10px 0 18px}.brand .lg{font:700 40px/1 Rajdhani;letter-spacing:2px}.brand .lg b{color:var(--neon);text-shadow:0 0 22px var(--neon)}
+#modal{display:none;position:fixed;inset:0;background:rgba(2,5,12,.78);z-index:60;overflow-y:auto;padding:20px 12px}
+#modal.open{display:block}
+.mbox{max-width:620px;margin:0 auto;background:linear-gradient(160deg,#142240,#0a1224);border:1px solid var(--neon);border-radius:16px;padding:16px;box-shadow:0 0 40px rgba(0,240,255,.2)}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mh button{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:2px 10px;font-size:16px;cursor:pointer}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 12px}.pg label{display:flex;align-items:center;gap:8px;color:var(--text);font-size:14px;background:#08101f;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:0}
+#app>*{animation:rise .35s both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:800px){#burger{display:block}#side{display:none;position:fixed;top:57px;left:0;bottom:0;background:#060b14;z-index:15;overflow-y:auto;width:240px}#side.open{display:block}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div id="cfgwarn"></div>
+<div id="gate"><div class="loader"></div></div>
+<div id="shell" style="display:none">
+<header class="top"><button id="burger" aria-label="Menu">☰</button><a class="logo" href="#/dash">NAYA <b>TEAM</b></a><span id="who"></span><a class="bell" href="#/notifs" title="Notifications">🔔<i id="nbadge" style="display:none">0</i></a><button class="btn ghost" data-a="logout" style="margin:0">Logout</button></header>
+<div class="wrap"><nav id="side"></nav><main id="app"></main></div>
+</div>
+<div id="modal"><div class="mbox"><div class="mh"><h3 id="mt"></h3><button data-a="mclose" aria-label="Close">✕</button></div><div id="mb"></div></div></div>
+<div id="toast"></div>
+
+<script type="text/plain" id="mainjs">
+const CFG={apiKey:"AIzaSyCUOHKfHy35G4M3pUxWHerEWxPQ-zYvyg8",authDomain:"naya-india-esportsa.firebaseapp.com",projectId:"naya-india-esportsa",storageBucket:"naya-india-esportsa.firebasestorage.app",messagingSenderId:"541751208129",appId:"1:541751208129:web:973af506812cfe23d14c40",measurementId:"G-N7CMN7CMLN"};
+const MAIN_SITE='https://nayaindiaesports.github.io/NAYA-INDIA-ESPORTS';
+firebase.initializeApp(CFG);
+const auth=firebase.auth(),db=firebase.firestore(),FV=firebase.firestore.FieldValue;
+try{auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{})}catch(e){}
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayS=()=>iso(new Date());
+const fmt=ms=>ms?new Date(ms).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'-';
+const fmtD=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'-';
+const tsms=x=>x&&x.toMillis?x.toMillis():(x||0);
+const fd=f=>Object.fromEntries(new FormData(f));
+const docs=s=>s.docs.map(d=>({id:d.id,...d.data()}));
+const DEPTS=['Founder & CEO','Business Partners','Tournament Management','Tournament Coordinators','Marketing & Promotion Team','Player Support Team','Technical & Website Management','Moderators'];
+const PERMS=[['viewDashboard','View Dashboard'],['manageTeam','Manage Team Members (approve / suspend / activate)'],['addMembers','Add Members'],['editMembers','Edit Members'],['deleteMembers','Delete Members'],['manageTournaments','Manage Tournaments'],['manageRegistrations','Manage Registrations'],['manageMarketing','Manage Marketing'],['managePlayerSupport','Manage Player Support'],['managePayments','Manage Payments'],['manageReports','Manage Reports'],['manageTasks','Manage Tasks'],['manageAnnouncements','Manage Announcements'],['manageWebsite','Manage Website Content']];
+const PRI=['low','medium','high','urgent'],TSTAT=['pending','in_progress','submitted','completed','rejected'];
+const H={},ACT={},CH={};
+let user=null,udata=null,sup=false,me=null,MEM=[],TK=[],AN=[],NT=[],ACTL=[],AT=[],unsubs=[],unsubAt=null,unsubMe=null,started=false,taskAll=false,lastSig='',authSeq=0;
+let attMonth=todayS().slice(0,7),attDate=todayS(),mf={q:'',dept:''},tf={tab:'all',mine:null},rp={mem:''};
+/* ---------- helpers ---------- */
+function toast(m,e){const t=$('#toast');t.textContent=m;t.className='show'+(e?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',3500)}
+function busy(f,on){f.querySelectorAll('button[type=submit]').forEach(b=>b.disabled=on)}
+function fe(e){const m={'auth/invalid-credential':'Wrong email or password','auth/wrong-password':'Wrong email or password','auth/user-not-found':'Wrong email or password','auth/invalid-email':'Invalid email','auth/too-many-requests':'Too many attempts. Try later','auth/network-request-failed':'No internet connection','permission-denied':'Permission denied. Your role does not allow this, or the Firestore rules are not published yet.','failed-precondition':'Firestore index needed - open the browser console and click the link','unavailable':'Network problem. Try again.'};return m[e.code]||e.message||'Something went wrong'}
+function tbl(h,rows,empty){if(!rows.length)return '<div class="card muted">'+(empty||'No data yet.')+'</div>';return `<div class="card tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`}
+const okImg=u=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u||'');
+const avatar=(m,l)=>okImg(m.photo)?`<img class="av ${l?'l':''}" src="${m.photo}" alt="">`:`<span class="av ph0 ${l?'l':''}">${esc((m.name||'?').charAt(0).toUpperCase())}</span>`;
+const SC={active:'approved',completed:'approved',present:'approved',pending:'pending',submitted:'pending',leave:'pending',in_progress:'prog',rejected:'rejected',suspended:'rejected',absent:'rejected',inactive:'',founder:'gold',admin:'prog',member:''};
+const bdg=s=>`<span class="badge ${SC[s]||''}">${esc(String(s).replace('_',' '))}</span>`;
+function imgToData(file,max){return new Promise((res,rej)=>{if(!/^image\//.test(file.type))return rej(new Error('Select an image file'));const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.onerror=()=>rej(new Error('Invalid image file'));im.src=fr.result};fr.onerror=()=>rej(new Error('Cannot read file'));fr.readAsDataURL(file)})}
+function csv(name,rows){const t=rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/<[^>]*>/g,'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name+'.csv';document.body.appendChild(a);a.click();a.remove()}
+const nm=id=>{const m=MEM.find(x=>x.id===id);return m?m.name:'-'};
+const canDo=p=>!!user&&(sup||(!!me&&me.status==='active'&&me.role!=='founder'&&!!me.permissions&&me.permissions[p]===true));
+const isActive=()=>!!me&&me.status==='active'&&(me.role!=='founder'||sup);
+const logA=(action,target)=>db.collection('tmActivity').add({by:user.uid,byName:(me&&me.name)||user.email,action,target:target||'',at:Date.now()}).catch(()=>{});
+const notifyU=(uid,title,body)=>db.collection('tmNotifications').add({uid,title,body,read:false,by:user.uid,createdAt:Date.now()}).catch(()=>{});
+/* modal */
+function openModal(t,h){$('#mt').textContent=t;$('#mb').innerHTML=h;$('#modal').classList.add('open')}
+function closeModal(){$('#modal').classList.remove('open');$('#mb').innerHTML=''}
+ACT.mclose=closeModal;
+document.addEventListener('submit',e=>{const h=H[e.target.dataset.f];if(h){e.preventDefault();h(e.target)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&ACT[b.dataset.a]){e.preventDefault();ACT[b.dataset.a](b.dataset,b)}});
+document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c&&CH[c])CH[c](e.target.value,e.target)});
+document.addEventListener('input',e=>{const c=e.target.dataset.i;if(c&&CH[c])CH[c](e.target.value,e.target)});
+$('#burger').onclick=()=>$('#side').classList.toggle('open');
+/* ---------- gate (not logged in / not active) ---------- */
+function gate(h){$('#shell').style.display='none';$('#gate').style.display='block';$('#gate').innerHTML=`<div class="brand"><div class="lg">NAYA <b>TEAM</b></div><p class="muted">NAYA INDIA ESPORTS • Team Management Portal</p></div>`+h}
+function showShell(){$('#gate').style.display='none';$('#shell').style.display='block'}
+const gateLogin=()=>gate(`<div class="card"><h1>Team login</h1><form data-f="login"><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password</label><input name="password" type="password" required autocomplete="current-password"><button class="btn" type="submit">Login</button></form><p style="margin-top:10px"><a href="#" data-a="forgot">Forgot password?</a></p><p class="muted" style="margin-top:8px">Use the same account as the NAYA INDIA ESPORTS website. No account yet? <a href="${MAIN_SITE}/#/register" target="_blank" rel="noopener">Register on the website</a> first, then come back.</p></div>`);
+H.login=async f=>{const v=fd(f);busy(f,true);try{await auth.signInWithEmailAndPassword(v.email.trim(),v.password)}catch(e){toast(fe(e),1);busy(f,false)}};
+ACT.forgot=async()=>{const em=$('#gate input[name=email]');if(!em||!em.value.trim())return toast('Enter your email first',1);try{await auth.sendPasswordResetEmail(em.value.trim());toast('Password reset email sent')}catch(e){toast(fe(e),1)}};
+ACT.logout=async()=>{try{await auth.signOut()}catch(e){toast(fe(e),1)}};
+const deptOpts=(skipF,sel)=>DEPTS.filter(d=>!(skipF&&d==='Founder & CEO')).map(d=>`<option ${d===sel?'selected':''}>${esc(d)}</option>`).join('');
+function gateApply(reapply){const m=me||{};gate(`<div class="card"><h1>${reapply?'Apply again':'Join the team'}</h1>${reapply?`<p class="muted" style="margin-bottom:8px">Your last application was rejected${m.statusNote?': '+esc(m.statusNote):''}.</p>`:'<p class="muted" style="margin-bottom:8px">Send your application. A team admin will review and approve it.</p>'}<form data-f="apply"><label>Department</label><select name="department">${deptOpts(true,m.department)}</select><label>Preferred designation</label><input name="designation" required maxlength="60" value="${esc(m.designation||'')}"><label>Mobile number</label><input name="phone" type="tel" required pattern="[0-9]{10}" placeholder="10 digit number" value="${esc(m.phone||(udata&&udata.phone)||'')}"><label>Short bio</label><textarea name="bio" rows="3" maxlength="300">${esc(m.bio||'')}</textarea><label>Profile photo (optional)</label><input name="photo" type="file" accept="image/*"><button class="btn" type="submit">Submit application</button></form><button class="btn ghost" data-a="logout">Logout</button></div>`)}
+H.apply=async f=>{const v=fd(f);busy(f,true);try{if(!DEPTS.includes(v.department)||v.department==='Founder & CEO')throw new Error('Select a department');let photo=(me&&me.photo)||'';if(v.photo&&v.photo.size)photo=await imgToData(v.photo,320);const ref=db.collection('tmMembers').doc(user.uid),now=Date.now();
+if(me&&me.status==='rejected'){await ref.update({status:'pending',statusNote:'',phone:v.phone.trim(),department:v.department,designation:v.designation.trim(),bio:(v.bio||'').trim(),photo,updatedAt:now})}
+else{await ref.set({name:(udata&&udata.name)||user.displayName||user.email.split('@')[0],email:user.email,phone:v.phone.trim(),department:v.department,designation:v.designation.trim(),bio:(v.bio||'').trim(),photo,role:'member',status:'pending',statusNote:'',permissions:{},memberId:'',joined:'',createdAt:now,updatedAt:now})}
+toast('Application submitted')}catch(e){toast(fe(e),1);busy(f,false)}};
+function gateStatus(){const s=me.status,msg={pending:['⏳ Application pending','Your application is waiting for admin approval. You will get access as soon as it is approved.'],inactive:['Account deactivated','Your team account is deactivated. Contact the Founder or a team admin.'],suspended:['Account suspended','Your team account is suspended.'+(me.statusNote?' Reason: '+me.statusNote:'')+' Contact the Founder or a team admin.']}[s]||['Access unavailable','Contact the Founder.'];gate(`<div class="card"><h1>${esc(msg[0])}</h1><p>${esc(msg[1])}</p><p class="muted" style="margin:8px 0">Signed in as ${esc(user.email)}</p><button class="btn red" data-a="logout">Logout</button></div>`)}
+/* ---------- auth flow ---------- */
+function stopData(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];if(unsubAt){unsubAt();unsubAt=null}started=false;MEM=[];TK=[];AN=[];NT=[];ACTL=[];AT=[]}
+auth.onAuthStateChanged(async u=>{const seq=++authSeq;stopData();if(unsubMe){unsubMe();unsubMe=null}user=u;me=null;sup=false;udata=null;lastSig='';
+if(!u){gateLogin();return}
+gate('<div class="loader"></div>');
+try{const ud=await db.collection('users').doc(u.uid).get();udata=ud.exists?ud.data():null}catch(e){udata=null}
+if(seq!==authSeq)return;
+if(udata&&udata.banned){toast('Your website account is banned.',1);await auth.signOut();return}
+try{const ad=await db.collection('admins').doc(u.uid).get();sup=ad.exists&&ad.data().role==='super'&&ad.data().status==='active';if(sup&&!udata)udata={name:ad.data().name,email:ad.data().email}}catch(e){sup=false}
+if(seq!==authSeq)return;
+if(sup){try{await ensureFounder()}catch(e){console.error(e);toast('Could not create Founder profile: '+fe(e),1)}}
+unsubMe=db.collection('tmMembers').doc(u.uid).onSnapshot(sn=>{if(seq!==authSeq)return;me=sn.exists?{id:sn.id,...sn.data()}:null;onMe()},e=>{console.error(e);gate(`<div class="card"><h1>Cannot load profile</h1><p class="muted">${esc(fe(e))}</p><button class="btn red" data-a="logout">Logout</button></div>`)})});
+async function ensureFounder(){const ref=db.collection('tmMembers').doc(user.uid),cr=db.collection('tmMeta').doc('counter');await db.runTransaction(async tx=>{const s=await tx.get(ref);if(s.exists)return;const c=await tx.get(cr),n=(c.exists?c.data().n:0)+1;const all={};PERMS.forEach(p=>all[p[0]]=true);tx.set(cr,{n});tx.set(ref,{name:(udata&&udata.name)||user.email.split('@')[0],email:user.email,phone:(udata&&udata.phone)||'',department:'Founder & CEO',designation:'Founder & CEO',bio:'',photo:'',role:'founder',status:'active',statusNote:'',permissions:all,memberId:'NIE-TM-'+String(n).padStart(4,'0'),joined:todayS(),createdAt:Date.now(),updatedAt:Date.now()})})}
+function onMe(){if(!user)return;if(!me){stopData();if(sup){gate('<div class="loader"></div>');return}gateApply(false);return}
+if(me.status==='rejected'){stopData();gateApply(true);return}
+if(!isActive()){stopData();gateStatus();return}
+const sig=JSON.stringify([me.status,me.role,me.permissions,sup]);if(sig!==lastSig){lastSig=sig;stopData();startData()}
+showShell();$('#who').innerHTML=`${esc(me.name)}<br>${bdg(me.role==='founder'?'founder':me.role)}`;if(!location.hash)location.hash='#/dash';schedule()}
+function push(q,fn){unsubs.push(q.onSnapshot(fn,e=>console.error('listen failed',e.code,e.message)))}
+function startData(){if(started)return;started=true;
+push(db.collection('tmMembers'),s=>{MEM=docs(s);schedule()});
+taskAll=sup||canDo('manageTasks')||canDo('manageReports')||canDo('viewDashboard');
+push(taskAll?db.collection('tmTasks').limit(500):db.collection('tmTasks').where('assignedTo','==',user.uid),s=>{TK=docs(s);schedule()});
+push(db.collection('tmAnnouncements').orderBy('createdAt','desc').limit(50),s=>{AN=docs(s);schedule()});
+push(db.collection('tmNotifications').where('uid','==',user.uid).limit(60),s=>{NT=docs(s).sort((a,b)=>b.createdAt-a.createdAt);schedule()});
+push((sup||canDo('manageReports')||canDo('viewDashboard'))?db.collection('tmActivity').orderBy('at','desc').limit(150):db.collection('tmActivity').where('by','==',user.uid).limit(100),s=>{ACTL=docs(s).sort((a,b)=>b.at-a.at);schedule()});
+subAtt()}
+function adminAtt(){return sup||canDo('manageTeam')||canDo('manageReports')}
+function subAtt(){if(unsubAt){unsubAt();unsubAt=null}if(!user||!isActive())return;const q=adminAtt()?db.collection('tmAttendance').where('date','>=',attMonth+'-01').where('date','<=',attMonth+'-31'):db.collection('tmAttendance').where('uid','==',user.uid).limit(400);unsubAt=q.onSnapshot(s=>{AT=docs(s);schedule()},e=>console.error('attendance listen failed',e.code))}
+/* ---------- router / render ---------- */
+const NAV=[['dash','📊','Dashboard',()=>true],['members','👥','Team Members',()=>true],['depts','🏢','Departments',()=>true],['tasks','✅','Tasks',()=>true],['attendance','🗓️','Attendance',()=>true],['announce','📢','Announcements',()=>true],['notifs','🔔','Notifications',()=>true],['reports','📈','Reports & Performance',()=>sup||canDo('manageReports')],['perms','🛡️','Permissions',()=>sup],['me','🙍','My Profile',()=>true]];
+const R={};
+let rt=null,dirty=false;
+function schedule(){clearTimeout(rt);rt=setTimeout(()=>{const a=document.activeElement;if(a&&app.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){dirty=true;return}render()},120)}
+document.addEventListener('focusout',e=>{if(dirty&&app.contains(e.target)){dirty=false;setTimeout(render,60)}});
+window.addEventListener('hashchange',()=>{closeModal();$('#side').classList.remove('open');render();window.scrollTo(0,0)});
+function render(){if(!user||!isActive())return;showShell();const parts=(location.hash.replace(/^#\/?/,'')||'dash').split('/'),k=parts[0];const nv=NAV.find(n=>n[0]===k);const hl=k==='member'?'members':k;
+$('#side').innerHTML=NAV.filter(n=>n[3]()).map(n=>`<a class="${hl===n[0]?'on':''}" href="#/${n[0]}">${n[1]} ${n[2]}</a>`).join('');
+const un=NT.filter(n=>!n.read).length,nb=$('#nbadge');nb.style.display=un?'flex':'none';nb.textContent=un>9?'9+':un;
+if(!nv&&k!=='member'){app.innerHTML=R.dash();return}
+if(nv&&!nv[3]()){app.innerHTML='<div class="card"><h2>Access denied</h2><p class="muted">You do not have permission for this section. Ask the Founder to assign it.</p></div>';return}
+try{app.innerHTML=(R[k]||R.dash)(parts[1])}catch(e){console.error(e);app.innerHTML=`<div class="card"><h2>Error</h2><p class="muted">${esc(e.message)}</p><button class="btn" onclick="render()">Retry</button></div>`}}
+/* ---------- performance helpers ---------- */
+function perf(uid){const t=TK.filter(x=>x.assignedTo===uid),c=t.filter(x=>x.status==='completed'),r=t.filter(x=>x.status==='rejected'),o=t.filter(x=>['pending','in_progress','submitted'].includes(x.status)),ot=c.filter(x=>!x.deadline||(x.completedAt&&iso(new Date(x.completedAt))<=x.deadline));return{total:t.length,done:c.length,rej:r.length,open:o.length,pct:t.length?Math.round(c.length/t.length*100):0,ontime:c.length?Math.round(ot.length/c.length*100):0}}
+function attOf(uid){const a=AT.filter(x=>x.uid===uid),p=a.filter(x=>x.status==='present').length,ab=a.filter(x=>x.status==='absent').length,l=a.filter(x=>x.status==='leave').length;return{p,ab,l,n:a.length,pct:a.length?Math.round(p/a.length*100):0}}
+const seeT=uid=>taskAll||uid===user.uid;
+const mgrView=()=>sup||canDo('manageTeam')||canDo('editMembers')||canDo('addMembers')||canDo('deleteMembers');
+const stNum=(n,l)=>`<div class="stat"><b>${n}</b>${l}</div>`;
+const active=()=>MEM.filter(m=>m.status==='active');
+function anBlock(n){return `<div class="card ${n.pinned||n.priority==='important'?'hot':''}"><div class="row"><b>${n.pinned?'📌 ':''}${n.priority==='important'?'❗ ':''}${esc(n.title)}</b><span class="muted">${fmt(n.createdAt)}</span></div><p style="white-space:pre-wrap;margin:6px 0">${esc(n.body)}</p><p class="muted">By ${esc(n.createdByName||'-')}</p>${canDo('manageAnnouncements')?`<button class="btn red" data-a="andel" data-id="${n.id}">Delete</button>`:''}</div>`}
+/* ---------- dashboard ---------- */
+R.dash=()=>{const approved=MEM.filter(m=>['active','inactive','suspended'].includes(m.status)),dn=new Set(MEM.filter(m=>m.status==='active').map(m=>m.department)).size;
+let h=`<h1>Dashboard</h1>`;
+const imp=AN.filter(n=>n.pinned||n.priority==='important').slice(0,3);h+=imp.map(anBlock).join('');
+if(canDo('viewDashboard')){h+=`<div class="stats">${stNum(approved.length,'Total members')}${stNum(MEM.filter(m=>m.status==='active').length,'Active')}${stNum(MEM.filter(m=>m.status==='pending').length,'Pending approval')}${stNum(MEM.filter(m=>m.status==='suspended').length,'Suspended')}${stNum(dn+'/'+DEPTS.length,'Departments staffed')}</div>`;
+const tot=TK.length,done=TK.filter(t=>t.status==='completed').length;
+h+=`<h2>Team performance</h2><div class="card"><div class="row"><span>Overall task completion</span><b>${tot?Math.round(done/tot*100):0}% (${done}/${tot})</b></div><div class="bar"><i style="width:${tot?Math.round(done/tot*100):0}%"></i></div></div>`;
+const dr=DEPTS.map(d=>{const ids=MEM.filter(m=>m.department===d).map(m=>m.id),t=TK.filter(x=>ids.includes(x.assignedTo)),c=t.filter(x=>x.status==='completed').length;return[esc(d),ids.length,t.length,c,`<div class="bar" style="min-width:90px"><i style="width:${t.length?Math.round(c/t.length*100):0}%"></i></div>`]});
+h+=tbl(['Department','Members','Tasks','Done','Completion'],dr);
+h+=`<h2>Recent activities</h2>`+tbl(['When','Who','Action','Details'],ACTL.slice(0,8).map(x=>[fmt(x.at),esc(x.byName),esc(x.action),esc(x.target)]),'No activity yet.')}
+const my=TK.filter(t=>t.assignedTo===user.uid),od=my.filter(t=>t.deadline&&t.deadline<todayS()&&t.status!=='completed').length,tdy=AT.find(a=>a.uid===user.uid&&a.date===todayS());
+h+=`<h2>My overview</h2><div class="stats">${stNum(my.filter(t=>['pending','in_progress','rejected'].includes(t.status)).length,'Open tasks')}${stNum(my.filter(t=>t.status==='submitted').length,'Awaiting review')}${stNum(my.filter(t=>t.status==='completed').length,'Completed')}${stNum(od,'Overdue')}</div><div class="card"><b>Today's attendance:</b> ${tdy?bdg(tdy.status):'<span class="muted">not marked</span> <button class="btn green" data-a="markme">Mark me present</button>'}</div>`;
+if(!imp.length&&AN.length)h+=`<h2>Latest announcement</h2>`+anBlock(AN[0]);
+return h};
+/* ---------- members ---------- */
+function memActions(m){const self=m.id===user.uid,f=m.role==='founder',a=[`<a class="btn ghost" href="#/member/${m.id}">Profile</a>`];
+if(!f&&!self&&canDo('manageTeam')){if(m.status==='pending'||m.status==='rejected')a.push(`<button class="btn green" data-a="mst" data-id="${m.id}" data-s="active">Approve</button>`);if(m.status==='pending')a.push(`<button class="btn red" data-a="mst" data-id="${m.id}" data-s="rejected">Reject</button>`);if(m.status==='active'){a.push(`<button class="btn ghost" data-a="mst" data-id="${m.id}" data-s="inactive">Deactivate</button>`,`<button class="btn red" data-a="mst" data-id="${m.id}" data-s="suspended">Suspend</button>`)}if(m.status==='inactive')a.push(`<button class="btn green" data-a="mst" data-id="${m.id}" data-s="active">Activate</button>`);if(m.status==='suspended')a.push(`<button class="btn green" data-a="mst" data-id="${m.id}" data-s="active">Unsuspend</button>`)}
+if(canDo('editMembers')&&(!f||sup))a.push(`<button class="btn ghost" data-a="medit" data-id="${m.id}">Edit</button>`);
+if(canDo('deleteMembers')&&!f&&!self)a.push(`<button class="btn red" data-a="mdel" data-id="${m.id}">Delete</button>`);return a.join('')}
+function mlist(tab){const q=mf.q.toLowerCase(),mg=mgrView();let l=mg?(tab==='all'?MEM:MEM.filter(m=>m.status===tab)):MEM.filter(m=>m.status==='active');l=l.filter(m=>(!mf.dept||m.department===mf.dept)&&[m.name,m.email,m.memberId,m.designation,m.phone].join(' ').toLowerCase().includes(q));
+return tbl(['Member','Department','Contact','Status','Role','Actions'],l.map(m=>[`<div class="mrow">${avatar(m)}<div><b>${esc(m.name)}</b><br><span class="muted">${esc(m.memberId||'ID on approval')}</span></div></div>`,esc(m.department)+'<br><span class="muted">'+esc(m.designation)+'</span>',mg?esc(m.email)+'<br><span class="muted">'+esc(m.phone)+'</span>':'<span class="muted">-</span>',bdg(m.status),bdg(m.role),memActions(m)]),'No members found.')}
+R.members=a=>{const mg=mgrView(),tab=a||'all',tabs=[['all','All'],['pending','Pending approval'],['active','Active'],['inactive','Inactive'],['suspended','Suspended'],['rejected','Rejected']];
+return `<h1>Team Members</h1>${mg?`<div class="tabs">${tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" data-a="mtab" data-t="${k}">${l}${k==='all'?'':' ('+MEM.filter(m=>m.status===k).length+')'}</button>`).join('')}</div>`:''}<div class="card"><div class="cols"><div><label>Search</label><input id="msearch" data-i="msearch" placeholder="Name, email, ID, designation" value="${esc(mf.q)}"></div><div><label>Department</label><select data-c="mdept"><option value="">All departments</option>${DEPTS.map(d=>`<option ${d===mf.dept?'selected':''}>${esc(d)}</option>`).join('')}</select></div></div>${canDo('addMembers')?'<button class="btn" data-a="madd">+ Add member</button>':''}</div><div id="mlist">${mlist(tab)}</div>`};
+ACT.mtab=d=>{location.hash='#/members/'+d.t};
+CH.msearch=v=>{mf.q=v;const e=$('#mlist');if(e)e.innerHTML=mlist((location.hash.split('/')[2])||'all')};
+CH.mdept=v=>{mf.dept=v;const e=$('#mlist');if(e)e.innerHTML=mlist((location.hash.split('/')[2])||'all');};
+async function setStatus(m,s,note){const ref=db.collection('tmMembers').doc(m.id),cr=db.collection('tmMeta').doc('counter');
+await db.runTransaction(async tx=>{const cur=await tx.get(ref);if(!cur.exists)throw new Error('Member not found');const cd=cur.data();if(cd.role==='founder')throw new Error('Founder cannot be changed');const upd={status:s,statusNote:note||'',statusBy:user.uid,updatedAt:Date.now()};
+if(s==='active'&&!cd.memberId){const c=await tx.get(cr),n=(c.exists?c.data().n:0)+1;tx.set(cr,{n});upd.memberId='NIE-TM-'+String(n).padStart(4,'0')}
+if(s==='active'&&cd.status==='pending')upd.approvedAt=Date.now();tx.update(ref,upd)});
+const T={active:['Account active','Your team account is active.'],rejected:['Application rejected','Your team application was rejected.'+(note?' Reason: '+note:'')],suspended:['Account suspended','Your team account was suspended.'+(note?' Reason: '+note:'')],inactive:['Account deactivated','Your team account was deactivated.']}[s];
+notifyU(m.id,T[0],T[1]);logA('Member '+s,m.name)}
+ACT.mst=async d=>{const m=MEM.find(x=>x.id===d.id);if(!m)return;let note='';if(d.s==='rejected'||d.s==='suspended'){const r=prompt('Reason (shown to the member)','');if(r===null)return;note=r.trim()}else if(!confirm((d.s==='active'?'Activate / approve ':'Deactivate ')+m.name+'?'))return;try{await setStatus(m,d.s,note);toast('Done: '+m.name+' is now '+d.s)}catch(e){toast(fe(e),1)}};
+ACT.mdel=async d=>{const m=MEM.find(x=>x.id===d.id);if(!m||!confirm('Delete '+m.name+' permanently? Their tasks stay in the database.'))return;try{await db.collection('tmMembers').doc(m.id).delete();logA('Deleted member',m.name);toast('Member deleted')}catch(e){toast(fe(e),1)}};
+function memForm(m,newM,dept){m=m||{};return `<form data-f="${newM?'madd':'medit'}"><input type="hidden" name="id" value="${esc(m.id||'')}">${newM?`<label>Website username of the person (they must have registered on the website)</label><div style="display:flex;gap:6px"><input name="username" required placeholder="username" style="margin-bottom:10px"><button class="btn" type="button" data-a="lookup" style="margin-top:4px">Find</button></div><p class="muted" id="lkres" style="margin:-4px 0 8px">Not searched yet.</p><input type="hidden" name="uid">`:''}<div class="cols"><div><label>Full name</label><input name="name" required maxlength="60" value="${esc(m.name||'')}"></div><div><label>Email</label><input name="email" type="email" ${newM?'required':'readonly'} value="${esc(m.email||'')}"></div><div><label>Mobile</label><input name="phone" maxlength="15" value="${esc(m.phone||'')}"></div><div><label>Department</label><select name="department">${deptOpts(!sup,m.department||dept)}</select></div><div><label>Designation</label><input name="designation" required maxlength="60" value="${esc(m.designation||'')}"></div><div><label>Joining date</label><input name="joined" type="date" value="${esc(m.joined||todayS())}"></div><div><label>Photo (JPG / PNG)</label><input name="photo" type="file" accept="image/*"></div></div><label>Short bio</label><textarea name="bio" rows="2" maxlength="300">${esc(m.bio||'')}</textarea><button class="btn" type="submit">Save</button></form>`}
+ACT.madd=d=>{if(!canDo('addMembers'))return;openModal('Add member',memForm(null,true,d&&d.dept))};
+ACT.lookup=async()=>{const u=$('#mb input[name=username]').value.trim().toLowerCase().replace('@',''),out=$('#lkres'),fm=$('#mb form'),f=fm.elements;if(!u)return toast('Enter a username',1);out.textContent='Searching…';try{const q=await db.collection('players').where('username','==',u).limit(1).get();if(q.empty){out.textContent='No website account with this username.';f.uid.value='';return}const p=q.docs[0],pd=p.data();f.uid.value=p.id;f.name.value=pd.name||'';let ex='';try{const us=await db.collection('users').doc(p.id).get();if(us.exists){f.email.value=us.data().email||'';f.phone.value=us.data().phone||''}}catch(e){ex=' (email/phone not readable, type them in)'}out.textContent='Found: '+(pd.name||u)+ex}catch(e){out.textContent=fe(e)}};
+H.madd=async f=>{const v=fd(f);busy(f,true);try{if(!v.uid)throw new Error('Find the person by username first');if(!DEPTS.includes(v.department))throw new Error('Select department');if(v.department==='Founder & CEO'&&!sup)throw new Error('Only the Founder can use this department');let photo='';if(v.photo&&v.photo.size)photo=await imgToData(v.photo,320);const ref=db.collection('tmMembers').doc(v.uid),cr=db.collection('tmMeta').doc('counter');
+await db.runTransaction(async tx=>{const ex=await tx.get(ref);if(ex.exists)throw new Error('This person is already in the team list');const c=await tx.get(cr),n=(c.exists?c.data().n:0)+1;tx.set(cr,{n});tx.set(ref,{name:v.name.trim(),email:v.email.trim(),phone:v.phone.trim(),department:v.department,designation:v.designation.trim(),joined:v.joined||todayS(),bio:(v.bio||'').trim(),photo,role:'member',status:'active',statusNote:'',permissions:{},memberId:'NIE-TM-'+String(n).padStart(4,'0'),createdAt:Date.now(),updatedAt:Date.now(),addedBy:user.uid})});
+notifyU(v.uid,'Welcome to the team','You were added to '+v.department+' as '+v.designation.trim()+'.');logA('Added member',v.name.trim());closeModal();toast('Member added')}catch(e){toast(fe(e),1);busy(f,false)}};
+ACT.medit=d=>{const m=MEM.find(x=>x.id===d.id);if(!m)return;openModal('Edit '+m.name,memForm(m,false))};
+H.medit=async f=>{const v=fd(f);busy(f,true);try{const m=MEM.find(x=>x.id===v.id);if(!m)throw new Error('Member not found');if(!DEPTS.includes(v.department))throw new Error('Select department');const upd={name:v.name.trim(),phone:v.phone.trim(),department:v.department,designation:v.designation.trim(),joined:v.joined||'',bio:(v.bio||'').trim(),updatedAt:Date.now()};if(v.photo&&v.photo.size)upd.photo=await imgToData(v.photo,320);await db.collection('tmMembers').doc(m.id).update(upd);logA('Edited member',upd.name);closeModal();toast('Member updated')}catch(e){toast(fe(e),1);busy(f,false)}};
+/* ---------- departments ---------- */
+R.depts=()=>`<h1>Departments</h1><div class="grid">${DEPTS.map(d=>{const l=MEM.filter(m=>m.department===d&&m.status==='active');return `<div class="card"><h3>${esc(d)}</h3><p class="muted">${l.length} active member${l.length===1?'':'s'}</p>${l.map(m=>`<a class="mrow" href="#/member/${m.id}" style="margin:6px 0">${avatar(m)}<div><b>${esc(m.name)}</b><br><span class="muted">${esc(m.designation)}</span></div></a>`).join('')||'<p class="muted">No members yet.</p>'}${canDo('addMembers')&&(d!=='Founder & CEO'||sup)?`<button class="btn" data-a="madd" data-dept="${esc(d)}">+ Add to ${esc(d)}</button>`:''}</div>`}).join('')}</div>`;
+/* ---------- member profile ---------- */
+R.member=id=>{const m=MEM.find(x=>x.id===id);if(!m)return '<a href="#/members">← Members</a><div class="card" style="margin-top:10px">Member not found.</div>';const self=m.id===user.uid,pm=m.permissions||{},P=perf(m.id),A=attOf(m.id),st=seeT(m.id);
+const mine=TK.filter(t=>t.assignedTo===m.id),mon={};mine.filter(t=>t.status==='completed'&&t.completedAt).forEach(t=>{const k=iso(new Date(t.completedAt)).slice(0,7);mon[k]=(mon[k]||0)+1});
+const acts=ACTL.filter(x=>x.by===m.id).slice(0,12);
+return `<a href="#/members">← Team members</a><div class="card" style="margin-top:10px;text-align:center">${avatar(m,1)}<h2 style="justify-content:center;margin:8px 0 2px">${esc(m.name)}</h2><p class="muted">${esc(m.designation)} • ${esc(m.department)}</p><p>${bdg(m.status)} ${bdg(m.role)}</p><div style="margin-top:8px">${memActions(m).replace(/<a class="btn ghost" href="#\/member[^>]*>Profile<\/a>/,'')}${sup&&m.role!=='founder'?`<button class="btn" data-a="perm" data-id="${m.id}">Permissions &amp; role</button>`:''}${self?'<button class="btn" data-a="meedit">Edit my details</button>':''}</div></div>
+<div class="card"><div class="cols"><p><span class="muted">Member ID</span><br><b>${esc(m.memberId||'-')}</b></p><p><span class="muted">Email</span><br>${(mgrView()||self)?esc(m.email):'<span class="muted">hidden</span>'}</p><p><span class="muted">Mobile</span><br>${(mgrView()||self)?esc(m.phone||'-'):'<span class="muted">hidden</span>'}</p><p><span class="muted">Joining date</span><br>${fmtD(m.joined)}</p><p><span class="muted">Account status</span><br>${bdg(m.status)}</p></div>${m.bio?`<p style="margin-top:6px">${esc(m.bio)}</p>`:''}</div>
+<h2>Assigned permissions</h2><div class="card">${m.role==='founder'?'<span class="badge gold">Full access (Super Admin)</span>':`<div class="chips">${PERMS.filter(p=>pm[p[0]]===true).map(p=>`<span>${esc(p[1].split(' (')[0])}</span>`).join('')||'<span class="muted">No permissions assigned</span>'}</div>`}</div>
+<h2>Performance</h2><div class="stats">${stNum(st?P.done:'-','Completed tasks')}${stNum(st?P.open:'-','Open tasks')}${stNum(st?P.rej:'-','Rejected')}${stNum(st?P.pct+'%':'-','Completion')}${stNum(st?P.ontime+'%':'-','On-time')}${stNum(A.n?A.pct+'%':'-','Attendance ('+attMonth+')')}</div>
+${st?`<h3>Performance history (completed per month)</h3>`+tbl(['Month','Tasks completed'],Object.entries(mon).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,6).map(([k,v])=>[k,v]),'No completed tasks yet.')+`<h3 style="margin-top:12px">Recent tasks</h3>`+tbl(['Task','Deadline','Status'],mine.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,8).map(t=>[esc(t.title),fmtD(t.deadline),bdg(t.status)]),'No tasks yet.'):''}
+${acts.length?`<h3 style="margin-top:12px">Activity history</h3>`+tbl(['When','Action','Details'],acts.map(x=>[fmt(x.at),esc(x.action),esc(x.target)])):''}`};
+R.me=()=>R.member(user.uid);
+ACT.meedit=()=>{openModal('Edit my details',`<form data-f="meedit"><label>Mobile</label><input name="phone" maxlength="15" value="${esc(me.phone||'')}"><label>Bio</label><textarea name="bio" rows="3" maxlength="300">${esc(me.bio||'')}</textarea><label>Photo</label><input name="photo" type="file" accept="image/*"><button class="btn" type="submit">Save</button></form>`)};
+H.meedit=async f=>{const v=fd(f);busy(f,true);try{const upd={phone:v.phone.trim(),bio:(v.bio||'').trim(),updatedAt:Date.now()};if(v.photo&&v.photo.size)upd.photo=await imgToData(v.photo,320);await db.collection('tmMembers').doc(user.uid).update(upd);closeModal();toast('Saved')}catch(e){toast(fe(e),1);busy(f,false)}};
+/* ---------- permissions (Founder only) ---------- */
+R.perms=()=>tbl(['Member','Department','Role','Permissions','Action'],MEM.filter(m=>m.role!=='founder'&&['active','inactive','suspended'].includes(m.status)).map(m=>[`<div class="mrow">${avatar(m)}<b>${esc(m.name)}</b></div>`,esc(m.department),bdg(m.role),Object.values(m.permissions||{}).filter(v=>v===true).length+'/'+PERMS.length,`<button class="btn" data-a="perm" data-id="${m.id}">Manage</button>`]),'No members to manage yet.').replace(/^/,'<h1>Permissions</h1><p class="muted" style="margin-bottom:10px">Only the Founder (Super Admin) can change roles and permissions. Changes apply live and are enforced by Firestore rules.</p>');
+ACT.perm=d=>{if(!sup)return;const m=MEM.find(x=>x.id===d.id);if(!m||m.role==='founder')return;const pm=m.permissions||{};openModal('Permissions - '+m.name,`<form data-f="perm"><input type="hidden" name="id" value="${m.id}"><label>Role</label><select name="role"><option value="member" ${m.role==='member'?'selected':''}>Member</option><option value="admin" ${m.role==='admin'?'selected':''}>Admin</option></select><div class="pg">${PERMS.map(p=>`<label><input type="checkbox" class="pmx" value="${p[0]}" ${pm[p[0]]===true?'checked':''}>${esc(p[1])}</label>`).join('')}</div><p style="margin-top:10px"><button class="btn ghost" type="button" data-a="pall">Select all</button><button class="btn ghost" type="button" data-a="pnone">Unselect all</button></p><button class="btn" type="submit">Save permissions</button></form>`)};
+ACT.pall=()=>document.querySelectorAll('.pmx').forEach(c=>c.checked=true);
+ACT.pnone=()=>document.querySelectorAll('.pmx').forEach(c=>c.checked=false);
+H.perm=async f=>{const v=fd(f);busy(f,true);try{const m=MEM.find(x=>x.id===v.id);if(!m||m.role==='founder')throw new Error('Not allowed');if(!['member','admin'].includes(v.role))throw new Error('Invalid role');const pm={};PERMS.forEach(p=>pm[p[0]]=false);f.querySelectorAll('.pmx:checked').forEach(c=>pm[c.value]=true);await db.collection('tmMembers').doc(m.id).update({permissions:pm,role:v.role,updatedAt:Date.now()});logA('Changed permissions',m.name+' → '+v.role+': '+PERMS.filter(p=>pm[p[0]]).map(p=>p[0]).join(', '));notifyU(m.id,'Permissions updated','Your role/permissions were updated by the Founder.');closeModal();toast('Permissions saved (live)')}catch(e){toast(fe(e),1);busy(f,false)}};
+/* ---------- tasks ---------- */
+const priBadge=p=>`<span class="badge ${p==='urgent'?'rejected':p==='high'?'pending':'prog'}">${esc(p||'medium')}</span>`;
+function taskCard(t){const mg=canDo('manageTasks'),mn=t.assignedTo===user.uid,od=t.deadline&&t.deadline<todayS()&&t.status!=='completed';let b='';
+if(mn){if(t.status==='pending'||t.status==='rejected')b+=`<button class="btn ghost" data-a="tstart" data-id="${t.id}">▶ Start</button>`;if(['pending','in_progress','rejected'].includes(t.status))b+=`<button class="btn green" data-a="tsub" data-id="${t.id}">Submit report</button>`}
+if(mg){if(t.status==='submitted')b+=`<button class="btn" data-a="trev" data-id="${t.id}">Review</button>`;b+=`<button class="btn ghost" data-a="tedit" data-id="${t.id}">Edit</button><button class="btn red" data-a="tdel" data-id="${t.id}">Delete</button>`}
+return `<div class="card"><div class="row"><b>${esc(t.title)}</b><span>${priBadge(t.priority)} ${bdg(t.status)}</span></div><p style="white-space:pre-wrap">${esc(t.desc||'')}</p><p class="muted">Assigned to <b>${esc(t.assignedName||nm(t.assignedTo))}</b> • by ${esc(t.createdByName||'-')} • Deadline <span class="${od?'od':''}">${fmtD(t.deadline)}${od?' (overdue)':''}</span></p>${t.report?`<p class="muted" style="margin-top:6px"><b>Report:</b> ${esc(t.report)}</p>`:''}${t.reviewNote?`<p class="muted"><b>Review:</b> ${esc(t.reviewNote)}</p>`:''}${b}</div>`}
+R.tasks=()=>{const mg=canDo('manageTasks'),mine=tf.mine===null?!mg:tf.mine;let l=(mg&&!mine)?TK:TK.filter(t=>t.assignedTo===user.uid);const cnt=k=>l.filter(t=>t.status===k).length;l=l.filter(t=>tf.tab==='all'||t.status===tf.tab).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+return `<h1>Tasks</h1><div class="tabs">${[['all','All'],...TSTAT.map(s=>[s,s.replace('_',' ')])].map(([k,n])=>`<button class="${tf.tab===k?'on':''}" data-a="ttab" data-t="${k}">${n}${k==='all'?'':' ('+cnt(k)+')'}</button>`).join('')}</div>${mg?`<button class="btn" data-a="tnew">+ Create task</button><button class="btn ghost" data-a="tmine">${mine?'Show all tasks':'Show only my tasks'}</button>`:''}${l.map(taskCard).join('')||'<div class="card muted" style="margin-top:10px">No tasks here.</div>'}`};
+ACT.ttab=d=>{tf.tab=d.t;render()};ACT.tmine=()=>{const mg=canDo('manageTasks'),cur=tf.mine===null?!mg:tf.mine;tf.mine=!cur;render()};
+function taskForm(t){t=t||{};return `<form data-f="tsave"><input type="hidden" name="id" value="${esc(t.id||'')}"><label>Task title</label><input name="title" required maxlength="80" value="${esc(t.title||'')}"><label>Description</label><textarea name="desc" rows="3" maxlength="800">${esc(t.desc||'')}</textarea><div class="cols"><div><label>Assign to</label><select name="to" required>${active().map(m=>`<option value="${m.id}" ${m.id===t.assignedTo?'selected':''}>${esc(m.name)} (${esc(m.department)})</option>`).join('')}</select></div><div><label>Deadline</label><input name="deadline" type="date" required value="${esc(t.deadline||'')}"></div><div><label>Priority</label><select name="priority">${PRI.map(p=>`<option ${p===(t.priority||'medium')?'selected':''}>${p}</option>`).join('')}</select></div></div><button class="btn" type="submit">Save task</button></form>`}
+ACT.tnew=()=>{if(!canDo('manageTasks'))return;openModal('Create task',taskForm())};
+ACT.tedit=d=>{const t=TK.find(x=>x.id===d.id);if(t)openModal('Edit task',taskForm(t))};
+H.tsave=async f=>{const v=fd(f);busy(f,true);try{const to=MEM.find(m=>m.id===v.to);if(!to)throw new Error('Select a member');const now=Date.now();
+if(v.id){await db.collection('tmTasks').doc(v.id).update({title:v.title.trim(),desc:v.desc.trim(),assignedTo:to.id,assignedName:to.name,deadline:v.deadline,priority:v.priority,updatedAt:now});logA('Edited task',v.title.trim())}
+else{await db.collection('tmTasks').add({title:v.title.trim(),desc:v.desc.trim(),assignedTo:to.id,assignedName:to.name,assignedDept:to.department,deadline:v.deadline,priority:v.priority,status:'pending',report:'',createdBy:user.uid,createdByName:me.name,createdAt:now,updatedAt:now});notifyU(to.id,'New task assigned',v.title.trim()+' • deadline '+fmtD(v.deadline));logA('Created task',v.title.trim()+' → '+to.name)}
+closeModal();toast('Task saved')}catch(e){toast(fe(e),1);busy(f,false)}};
+ACT.tdel=async d=>{const t=TK.find(x=>x.id===d.id);if(!t||!confirm('Delete task "'+t.title+'"?'))return;try{await db.collection('tmTasks').doc(t.id).delete();logA('Deleted task',t.title);toast('Task deleted')}catch(e){toast(fe(e),1)}};
+ACT.tstart=async d=>{try{await db.collection('tmTasks').doc(d.id).update({status:'in_progress',updatedAt:Date.now()});toast('Task started')}catch(e){toast(fe(e),1)}};
+ACT.tsub=d=>{openModal('Submit completion report',`<form data-f="tsub"><input type="hidden" name="id" value="${d.id}"><label>What did you do? (report)</label><textarea name="report" rows="4" required maxlength="1000"></textarea><button class="btn" type="submit">Submit for review</button></form>`)};
+H.tsub=async f=>{const v=fd(f);busy(f,true);try{const t=TK.find(x=>x.id===v.id);await db.collection('tmTasks').doc(v.id).update({status:'submitted',report:v.report.trim(),reportAt:Date.now(),updatedAt:Date.now()});logA('Submitted task report',t?t.title:'');closeModal();toast('Report submitted')}catch(e){toast(fe(e),1);busy(f,false)}};
+ACT.trev=d=>{const t=TK.find(x=>x.id===d.id);if(!t)return;openModal('Review: '+t.title,`<p class="muted">By ${esc(t.assignedName||'')}</p><p style="white-space:pre-wrap;margin:8px 0">${esc(t.report||'(no report)')}</p><label>Review note (required for reject)</label><textarea id="rvnote" rows="2" maxlength="300"></textarea><button class="btn green" data-a="rvdo" data-id="${t.id}" data-s="completed">Approve - Completed</button><button class="btn red" data-a="rvdo" data-id="${t.id}" data-s="rejected">Reject</button>`)};
+ACT.rvdo=async d=>{const t=TK.find(x=>x.id===d.id),note=($('#rvnote').value||'').trim();if(d.s==='rejected'&&!note)return toast('Write a reason for rejection',1);try{const u={status:d.s,reviewNote:note,reviewedBy:user.uid,updatedAt:Date.now()};if(d.s==='completed')u.completedAt=Date.now();await db.collection('tmTasks').doc(d.id).update(u);notifyU(t.assignedTo,'Task '+d.s,t.title+(note?': '+note:''));logA('Task '+d.s,t.title);closeModal();toast('Task '+d.s)}catch(e){toast(fe(e),1)}};
+/* ---------- attendance ---------- */
+const attId=(uid,date)=>uid+'_'+date;
+ACT.markme=async()=>{try{const date=todayS();await db.collection('tmAttendance').doc(attId(user.uid,date)).set({uid:user.uid,name:me.name,dept:me.department,date,status:'present',markedBy:'self',at:FV.serverTimestamp()});toast('Marked present for today')}catch(e){toast(e.code==='permission-denied'?'Already marked for today':fe(e),1)}};
+ACT.attset=async d=>{if(!(sup||canDo('manageTeam')))return;const m=MEM.find(x=>x.id===d.id);try{await db.collection('tmAttendance').doc(attId(d.id,attDate)).set({uid:d.id,name:m.name,dept:m.department,date:attDate,status:d.s,markedBy:user.uid,at:FV.serverTimestamp()});toast(m.name+': '+d.s)}catch(e){toast(fe(e),1)}};
+ACT.attclear=async d=>{try{await db.collection('tmAttendance').doc(attId(d.id,attDate)).delete();toast('Cleared')}catch(e){toast(fe(e),1)}};
+CH.attdate=v=>{if(!v)return;attDate=v;if(v.slice(0,7)!==attMonth){attMonth=v.slice(0,7);subAtt()}render()};
+CH.attmonth=v=>{if(!v)return;attMonth=v;if(attDate.slice(0,7)!==v)attDate=v+'-01';subAtt();render()};
+R.attendance=()=>{const adm=sup||canDo('manageTeam'),tdy=AT.find(a=>a.uid===user.uid&&a.date===todayS()),my=AT.filter(a=>a.uid===user.uid&&a.date.slice(0,7)===attMonth).sort((a,b)=>b.date.localeCompare(a.date)),A=attOf(user.uid);
+let h=`<h1>Attendance</h1><div class="card"><h3>Today • ${fmtD(todayS())}</h3>${tdy?`<p>Your status: ${bdg(tdy.status)}</p>`:'<button class="btn green" data-a="markme">✅ Mark me present</button>'}</div><div class="card"><label>Month</label><input type="month" data-c="attmonth" value="${attMonth}"></div><div class="stats">${stNum(A.p,'My present')}${stNum(A.ab,'My absent')}${stNum(A.l,'My leave')}${stNum(A.n?A.pct+'%':'-','My attendance')}</div><h2>My attendance history</h2>${tbl(['Date','Status'],my.map(a=>[fmtD(a.date),bdg(a.status)]),'No records this month.')}`;
+if(adm){const ac=active();h+=`<h2>Daily attendance sheet</h2><div class="card"><label>Date</label><input type="date" data-c="attdate" value="${attDate}" max="${todayS()}"></div>`+tbl(['Member','Department','Status','Mark'],ac.map(m=>{const r=AT.find(a=>a.uid===m.id&&a.date===attDate);return [`<div class="mrow">${avatar(m)}<b>${esc(m.name)}</b></div>`,esc(m.department),r?bdg(r.status):'<span class="muted">not marked</span>',['present','absent','leave'].map(s=>`<button class="btn ${r&&r.status===s?'':'ghost'}" data-a="attset" data-id="${m.id}" data-s="${s}">${s}</button>`).join('')+(r?`<button class="btn red" data-a="attclear" data-id="${m.id}">✕</button>`:'')]}))+`<h2>Monthly report • ${attMonth}</h2>`+attReport(ac)+`<button class="btn ghost" data-a="attcsv">Export CSV</button>`}
+return h};
+function attReport(ac){return tbl(['Member','Department','Present','Absent','Leave','Attendance %'],ac.map(m=>{const a=attOf(m.id);return [esc(m.name),esc(m.department),a.p,a.ab,a.l,a.n?a.pct+'%':'-']}))}
+ACT.attcsv=()=>csv('attendance-'+attMonth,[['Member','Department','Present','Absent','Leave','Attendance %'],...active().map(m=>{const a=attOf(m.id);return [m.name,m.department,a.p,a.ab,a.l,a.n?a.pct:'']})]);
+/* ---------- announcements + notifications ---------- */
+R.announce=()=>{const can=canDo('manageAnnouncements');return `<h1>Announcements</h1>${can?'<button class="btn" data-a="annew">+ Post announcement</button><button class="btn ghost" data-a="ntnew">Send notification to a member</button>':''}<div style="margin-top:10px">${AN.slice().sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||b.createdAt-a.createdAt).map(anBlock).join('')||'<div class="card muted">No announcements yet.</div>'}</div>`};
+ACT.annew=()=>{if(!canDo('manageAnnouncements'))return;openModal('Post announcement',`<form data-f="anpost"><label>Title</label><input name="title" required maxlength="100"><label>Message</label><textarea name="body" rows="4" required maxlength="1500"></textarea><div class="cols"><div><label>Priority</label><select name="priority"><option value="normal">Normal</option><option value="important">Important (highlighted on dashboard)</option></select></div><div><label>Pin on top</label><select name="pinned"><option value="0">No</option><option value="1">Yes</option></select></div></div><button class="btn" type="submit">Post to all members</button></form>`)};
+H.anpost=async f=>{const v=fd(f);busy(f,true);try{await db.collection('tmAnnouncements').add({title:v.title.trim(),body:v.body.trim(),priority:v.priority,pinned:v.pinned==='1',createdBy:user.uid,createdByName:me.name,createdAt:Date.now()});logA('Posted announcement',v.title.trim());closeModal();toast('Announcement posted')}catch(e){toast(fe(e),1);busy(f,false)}};
+ACT.andel=async d=>{if(!confirm('Delete this announcement?'))return;try{await db.collection('tmAnnouncements').doc(d.id).delete();toast('Deleted')}catch(e){toast(fe(e),1)}};
+ACT.ntnew=()=>{openModal('Send notification',`<form data-f="ntsend"><label>Member</label><select name="to" required>${active().map(m=>`<option value="${m.id}">${esc(m.name)} (${esc(m.department)})</option>`).join('')}</select><label>Title</label><input name="title" required maxlength="80"><label>Message</label><textarea name="body" rows="3" required maxlength="500"></textarea><button class="btn" type="submit">Send</button></form>`)};
+H.ntsend=async f=>{const v=fd(f);busy(f,true);try{await db.collection('tmNotifications').add({uid:v.to,title:v.title.trim(),body:v.body.trim(),read:false,by:user.uid,createdAt:Date.now()});logA('Sent notification',nm(v.to)+': '+v.title.trim());closeModal();toast('Notification sent')}catch(e){toast(fe(e),1);busy(f,false)}};
+R.notifs=()=>`<h1>Notifications</h1>${NT.some(n=>!n.read)?'<button class="btn ghost" data-a="nall">Mark all as read</button>':''}<div style="margin-top:10px">${NT.map(n=>`<div class="card ${n.read?'':'hot'}"><div class="row"><b>${esc(n.title)}</b><span class="muted">${fmt(n.createdAt)}</span></div><p>${esc(n.body)}</p>${n.read?'':`<button class="btn ghost" data-a="nread" data-id="${n.id}">Mark read</button>`}</div>`).join('')||'<div class="card muted">No notifications.</div>'}</div>`;
+ACT.nread=async d=>{try{await db.collection('tmNotifications').doc(d.id).update({read:true})}catch(e){toast(fe(e),1)}};
+ACT.nall=async()=>{try{const b=db.batch();NT.filter(n=>!n.read).forEach(n=>b.update(db.collection('tmNotifications').doc(n.id),{read:true}));await b.commit()}catch(e){toast(fe(e),1)}};
+/* ---------- reports ---------- */
+R.reports=()=>{const ac=MEM.filter(m=>['active','inactive','suspended'].includes(m.status)),st=k=>TK.filter(t=>t.status===k).length,od=TK.filter(t=>t.deadline&&t.deadline<todayS()&&t.status!=='completed').length;
+const mrows=ac.map(m=>{const p=perf(m.id);return [esc(m.name),esc(m.department),p.total,p.done,p.rej,p.open,p.pct+'%',p.ontime+'%']});
+const dr=DEPTS.map(d=>{const ids=MEM.filter(m=>m.department===d).map(m=>m.id),t=TK.filter(x=>ids.includes(x.assignedTo)),c=t.filter(x=>x.status==='completed').length;return [esc(d),ids.length,t.length,c,t.length?Math.round(c/t.length*100)+'%':'-']});
+const selM=rp.mem||(ac[0]&&ac[0].id)||'',ha=ACTL.filter(x=>x.by===selM).slice(0,40);
+return `<h1>Reports &amp; Performance</h1><div class="card"><label>Attendance month</label><input type="month" data-c="attmonth" value="${attMonth}"></div>
+<h2>Individual member performance</h2>${tbl(['Member','Department','Tasks','Done','Rejected','Open','Completion','On-time'],mrows)}<button class="btn ghost" data-a="rcsv" data-k="m">Export CSV</button>
+<h2>Department performance</h2>${tbl(['Department','Members','Tasks','Completed','Completion'],dr)}<button class="btn ghost" data-a="rcsv" data-k="d">Export CSV</button>
+<h2>Task completion report</h2><div class="stats">${TSTAT.map(s=>stNum(st(s),s.replace('_',' '))).join('')}${stNum(od,'Overdue')}${stNum(TK.length,'Total tasks')}</div>
+<h2>Attendance report • ${attMonth}</h2>${attReport(ac.filter(m=>m.status==='active'))}
+<h2>Member activity history</h2><div class="card"><select data-c="rpmem">${ac.map(m=>`<option value="${m.id}" ${m.id===selM?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div>${tbl(['When','Action','Details'],ha.map(x=>[fmt(x.at),esc(x.action),esc(x.target)]),'No activity recorded.')}`};
+CH.rpmem=v=>{rp.mem=v;render()};
+ACT.rcsv=d=>{const ac=MEM.filter(m=>['active','inactive','suspended'].includes(m.status));if(d.k==='m')csv('member-performance',[['Member','Department','Tasks','Done','Rejected','Open','Completion %','On-time %'],...ac.map(m=>{const p=perf(m.id);return [m.name,m.department,p.total,p.done,p.rej,p.open,p.pct,p.ontime]})]);else csv('department-performance',[['Department','Members','Tasks','Completed'],...DEPTS.map(dp=>{const ids=MEM.filter(m=>m.department===dp).map(m=>m.id),t=TK.filter(x=>ids.includes(x.assignedTo));return [dp,ids.length,t.length,t.filter(x=>x.status==='completed').length]})])};
+</script>
+<script>
+(function(){
+var libs=['app','auth','firestore'];
+var bases=['https://www.gstatic.com/firebasejs/10.12.2/firebase-%-compat.js','https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-%-compat.min.js'];
+function load(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function tryBase(i){if(i>=bases.length)return Promise.reject(new Error('fail'));var c=Promise.resolve();libs.forEach(function(l){c=c.then(function(){return load(bases[i].replace('%',l))})});return c.catch(function(){return tryBase(i+1)})}
+tryBase(0).then(function(){if(!window.firebase)throw new Error('nofb');var s=document.createElement('script');s.textContent=document.getElementById('mainjs').textContent;document.body.appendChild(s)}).catch(function(){document.getElementById('gate').innerHTML='<div class="card" style="border-color:#ff4d6d"><b>Firebase did not load.</b><br>1) Check internet. 2) Open this file from a hosted https link in Chrome (GitHub Pages / Netlify), not inside a preview viewer. 3) Turn off ad-blocker or VPN.</div>'});
+})();
+</script>
+</body>
+</html>
