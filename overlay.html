@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NAYA INDIA ESPORTS - Broadcast Overlay</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* OBS Browser Source: width 1920, height 1080. Everything scales with vw so any 16:9 size works. */
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:Rajdhani,Arial,sans-serif;color:#fff}
+.stage{position:relative;width:100vw;height:100vh}
+.hide{opacity:0!important;transform:translateY(-1.2vw)!important;pointer-events:none}
+.p{position:absolute;transition:opacity .5s,transform .5s}
+#brand{left:2vw;top:2vh;padding:.6vw 1.6vw;font-size:1.7vw;font-weight:700;letter-spacing:.2vw;text-transform:uppercase;background:linear-gradient(90deg,rgba(4,8,22,.92),rgba(4,8,22,.25));border-left:.35vw solid #18e0ff;box-shadow:0 0 2vw rgba(24,224,255,.25)}
+#brand b{color:#18e0ff;text-shadow:0 0 1vw #18e0ff}
+#info{left:50%;top:2vh;transform:translateX(-50%);text-align:center;padding:.5vw 3vw;background:rgba(4,8,22,.88);border:.1vw solid rgba(24,224,255,.5);border-radius:.6vw}
+#info.hide{transform:translate(-50%,-1.2vw)!important}
+#info .t{font-size:2vw;font-weight:700;letter-spacing:.15vw;text-transform:uppercase}#info .s{font-size:1.2vw;color:#9fdcff;letter-spacing:.1vw}
+#board{right:2vw;top:10vh;width:25vw;background:rgba(4,8,22,.9);border:.1vw solid rgba(77,124,255,.6);border-radius:.6vw;overflow:hidden;box-shadow:0 0 2vw rgba(77,124,255,.3)}
+#board .bh,#board .r{display:grid;grid-template-columns:2vw 1fr 3.4vw 3.8vw;align-items:center;gap:.5vw;padding:.38vw .9vw}
+#board .bh{background:linear-gradient(90deg,#2f6bff,#18e0ff);color:#001018;font-weight:700;font-size:1.05vw;letter-spacing:.1vw}
+#board .bh span:nth-child(n+2){text-align:center}
+#board .r{font-size:1.35vw;font-weight:600;border-bottom:.06vw solid rgba(255,255,255,.08)}
+#board .r i{font-style:normal;color:#18e0ff;font-weight:700}#board .r .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#board .r em{font-style:normal;text-align:center;color:#ffc83d;font-weight:700}#board .r b{text-align:center}
+#board .r.out{opacity:.45;text-decoration:line-through}
+#board .r:nth-child(2){background:linear-gradient(90deg,rgba(255,200,61,.25),transparent)}
+#focus{left:2vw;bottom:5vh;display:flex;align-items:stretch;background:rgba(4,8,22,.92);border-left:.4vw solid #18e0ff;box-shadow:0 0 2vw rgba(24,224,255,.3)}
+#focus .l{padding:.7vw 1.6vw}#focus .lb{font-size:.95vw;color:#18e0ff;letter-spacing:.2vw}#focus .nm{font-size:2.4vw;font-weight:700;text-transform:uppercase}#focus .tm{font-size:1.1vw;color:#9fdcff}
+#focus .k{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 1.8vw;background:linear-gradient(135deg,#2f6bff,#18e0ff);color:#001018}#focus .k b{font-size:3.4vw;line-height:1}#focus .k span{font-size:.9vw;font-weight:700;letter-spacing:.15vw}
+#spot{left:2vw;top:22vh;width:24vw;padding:1.2vw 1.6vw;background:linear-gradient(160deg,rgba(14,28,60,.95),rgba(4,8,22,.95));border:.12vw solid #18e0ff;border-radius:.8vw;box-shadow:0 0 3vw rgba(24,224,255,.35)}
+#spot .lb{font-size:1vw;color:#ffc83d;letter-spacing:.25vw}#spot .nm{font-size:3vw;font-weight:700;text-transform:uppercase;margin:.2vw 0}#spot .tm{font-size:1.2vw;color:#9fdcff}#spot .st{font-size:1.6vw;margin-top:.6vw;color:#ffc83d;font-weight:700}#spot .nt{font-size:1.2vw;margin-top:.4vw;color:#dbe9ff}
+#full{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(60vw 40vw at 50% 40%,rgba(24,60,140,.85),rgba(2,4,12,.94));transform:none!important}
+#full.hide{transform:none!important}
+#full .tag{font-size:1.8vw;letter-spacing:.6vw;color:#18e0ff;text-transform:uppercase}
+#full .big{font-size:7vw;font-weight:700;text-transform:uppercase;letter-spacing:.3vw;line-height:1.05;text-shadow:0 0 3vw rgba(24,224,255,.7);margin:.6vw 5vw}
+#full .sm{font-size:2.4vw;color:#9fdcff;letter-spacing:.2vw}
+#full.win .big{color:#ffc83d;text-shadow:0 0 4vw rgba(255,200,61,.8)}#full.win .tag{color:#ffc83d}
+#full .ring{position:absolute;width:38vw;height:38vw;border-radius:50%;border:.2vw solid rgba(24,224,255,.35);box-shadow:0 0 5vw rgba(24,224,255,.3);animation:pulse 3s ease-in-out infinite}
+#full.win .ring{border-color:rgba(255,200,61,.5);box-shadow:0 0 6vw rgba(255,200,61,.4)}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.5}}
+#msg{position:absolute;left:2vw;bottom:2vh;font-size:1vw;color:#9fdcff;opacity:.8}
+</style>
+</head>
+<body>
+<div class="stage">
+<div id="brand" class="p hide"><b>NAYA</b> INDIA ESPORTS</div>
+<div id="info" class="p hide"></div>
+<div id="board" class="p hide"></div>
+<div id="focus" class="p hide"></div>
+<div id="spot" class="p hide"></div>
+<div id="full" class="p hide"></div>
+<div id="msg"></div>
+</div>
+<script>
+/* Same Firebase web config as the website. */
+var CFG={apiKey:"AIzaSyCUOHKfHy35G4M3pUxWHerEWxPQ-zYvyg8",authDomain:"naya-india-esportsa.firebaseapp.com",projectId:"naya-india-esportsa",storageBucket:"naya-india-esportsa.firebasestorage.app",messagingSenderId:"541751208129",appId:"1:541751208129:web:973af506812cfe23d14c40"};
+var Q=new URLSearchParams(location.search),BID=Q.get('b'),DEMO=Q.get('demo')==='1';
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function G(i){return document.getElementById(i)}
+function setv(el,on){el.classList.toggle('hide',!on)}
+function render(o){
+ var sc=o.scene||'hidden',game=sc==='game'||sc==='spotlight',full=['intro','outro','mvp','winner'].indexOf(sc)>-1,inf=o.info||{};
+ setv(G('brand'),game);
+ G('info').innerHTML='<div class="t">'+E(inf.title)+'</div><div class="s">'+E(inf.sub)+(inf.map?' &nbsp;•&nbsp; MAP: '+E(inf.map):'')+(inf.round?' &nbsp;•&nbsp; '+E(inf.round):'')+'</div>';
+ setv(G('info'),game&&o.showInfo!==false&&!!(inf.title||inf.sub||inf.map));
+ var b=(o.board||[]).slice().sort(function(a,c){return (c.points||0)-(a.points||0)||(c.kills||0)-(a.kills||0)}).slice(0,14);
+ G('board').innerHTML='<div class="bh"><span>#</span><span>LIVE STANDINGS</span><span>KILLS</span><span>PTS</span></div>'+b.map(function(r,i){return '<div class="r'+(r.out?' out':'')+'"><i>'+(i+1)+'</i><span class="n">'+E(r.name)+'</span><em>'+(r.kills||0)+'</em><b>'+(r.points||0)+'</b></div>'}).join('');
+ setv(G('board'),game&&o.showBoard!==false&&b.length>0);
+ var f=o.focus||{};
+ G('focus').innerHTML='<div class="l"><div class="lb">OBSERVING</div><div class="nm">'+E(f.name)+'</div><div class="tm">'+E(f.team)+'</div></div><div class="k"><b>'+(f.kills||0)+'</b><span>KILLS</span></div>';
+ setv(G('focus'),game&&o.showFocus!==false&&!!f.name);
+ var s=o.spot||{};
+ G('spot').innerHTML='<div class="lb">PLAYER SPOTLIGHT</div><div class="nm">'+E(s.name)+'</div><div class="tm">'+E(s.team)+'</div>'+(s.kills!==''&&s.kills!=null?'<div class="st">'+E(s.kills)+' KILLS</div>':'')+'<div class="nt">'+E(s.note)+'</div>';
+ setv(G('spot'),sc==='spotlight'&&!!s.name);
+ var fl=G('full'),h='';fl.className='p';
+ if(sc==='intro'){var i2=o.intro||{};h='<div class="ring"></div><div class="tag">LIVE ESPORTS</div><div class="big">'+E(i2.title||'NAYA INDIA ESPORTS')+'</div><div class="sm">'+E(i2.sub)+'</div>'}
+ else if(sc==='outro'){var o2=o.outro||{};h='<div class="ring"></div><div class="tag">NAYA INDIA ESPORTS</div><div class="big">'+E(o2.title||'Thanks for watching')+'</div><div class="sm">'+E(o2.sub)+'</div>'}
+ else if(sc==='mvp'){var m=o.mvp||{};fl.className='p win';h='<div class="ring"></div><div class="tag">MATCH MVP</div><div class="big">'+E(m.name)+'</div><div class="sm">'+(m.kills!==''&&m.kills!=null?E(m.kills)+' KILLS &nbsp;•&nbsp; ':'')+E(m.note)+'</div>'}
+ else if(sc==='winner'){var w=o.winner||{};fl.className='p win';h='<div class="ring"></div><div class="tag">WINNER WINNER</div><div class="big">'+E(w.name)+'</div><div class="sm">'+E(w.note||'Chicken Dinner!')+'</div>'}
+ fl.innerHTML=h;setv(fl,full);
+}
+var DEMO_DATA={scene:'game',showBoard:true,showInfo:true,showFocus:true,info:{title:'NAYA Pro League',sub:'BGMI Squad',map:'Erangel',round:'Match 3'},board:[{name:'Team Alpha',kills:9,points:24},{name:'Team Bravo',kills:7,points:19},{name:'Team Cobra',kills:5,points:15,out:1},{name:'Team Delta',kills:4,points:12}],focus:{name:'ShadowX',team:'Team Alpha',kills:5},spot:{name:'ShadowX',team:'Team Alpha',kills:5,note:'Clutch 1v3'}};
+function boot(){
+ if(DEMO){render(DEMO_DATA);return}
+ if(!BID){G('msg').textContent='Overlay: add ?b=BROADCAST_ID to the URL (copy it from Admin > Broadcast).';return}
+ firebase.initializeApp(CFG);
+ firebase.firestore().collection('overlay').doc(BID).onSnapshot(function(s){render(s.exists?s.data():{scene:'hidden'})},function(e){G('msg').textContent='Overlay connection error: '+(e.code||e.message)});
+}
+function load(urls,i,done){if(i>=urls.length)return done();var s=document.createElement('script');s.src=urls[i];s.onload=function(){load(urls,i+1,done)};s.onerror=function(){done(new Error('x'))};document.head.appendChild(s)}
+function start(){var A=['app','firestore'];
+ var g=A.map(function(n){return 'https://www.gstatic.com/firebasejs/10.12.2/firebase-'+n+'-compat.js'}),c=A.map(function(n){return 'https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-'+n+'-compat.min.js'});
+ if(DEMO){boot();return}
+ load(g,0,function(e){if(e||!window.firebase)load(c,0,function(e2){if(e2||!window.firebase){G('msg').textContent='Could not load Firebase';return}boot()});else boot()})}
+start();
+</script>
+</body>
+</html>
